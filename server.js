@@ -102,9 +102,6 @@ app.listen(port, () => {
 // Discord bağlantısı
 console.log("1 - Bot giriş işlemi başlıyor");
 
-bot.on("debug", (info) => {
-  console.log("[DISCORD DEBUG]", info);
-});
 
 bot.on("warn", (info) => {
   console.log("[DISCORD WARN]", info);
