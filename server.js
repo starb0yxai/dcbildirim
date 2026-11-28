@@ -100,10 +100,12 @@ app.listen(port, () => {
 });
 
 // Discord bağlantısı
+console.log("1 - Bot giriş işlemi başlıyor");
+
 bot.login(process.env.DISCORD_BOT_TOKEN)
   .then(() => {
-    console.log("Discord giriş isteği gönderildi");
+    console.log("2 - Discord giriş başarılı");
   })
   .catch((error) => {
-    console.error("Discord giriş hatası:", error);
+    console.error("3 - Discord giriş hatası:", error);
   });
