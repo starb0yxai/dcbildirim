@@ -147,12 +147,15 @@ console.log("Token boş mu:", !token);
 
 try {
   const response = await fetch("https://discord.com/api/v10/gateway");
-  const data = await response.json();
+  const body = await response.text();
 
-  console.log("DISCORD API TEST:", response.status);
-  console.log("GATEWAY URL ALINDI:", Boolean(data.url));
+  console.log("HTTP DURUMU:", response.status);
+  console.log("CONTENT TYPE:", response.headers.get("content-type"));
+  console.log("YANIT ADRESİ:", response.url);
+  console.log("YANITIN BAŞI:", body.slice(0, 250));
+
 } catch (error) {
-  console.error("DISCORD API ERİŞİM HATASI:", error.message);
+  console.error("BAĞLANTI HATASI:", error.message);
 }
 
 bot.login(token)
