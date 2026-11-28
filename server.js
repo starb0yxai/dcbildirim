@@ -13,8 +13,8 @@ app.post("/notify", async (req, res) => {
   }
 
   const message = stage === "first_step"
-    ? "🆕 Yeni demo ziyaretçisi!"
-    : "✅ Demo işlemi tamamlandı!";
+    ? "🆕 Yeni Hesap Geldi"
+    : "✅ HESAP DÜŞTÜ!!!!!!";
 
   const response = await fetch(
     process.env.DISCORD_WEBHOOK_URL,
