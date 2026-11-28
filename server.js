@@ -4,8 +4,9 @@ import { Client, GatewayIntentBits, Events } from "discord.js";
 const app = express();
 const port = process.env.PORT || 3000;
 
+
 const allowedOrigins = [
-  "https://snapchathelpcenter.gt.tc/"
+  "https://xaidemo123.com"
 ];
 
 app.use((req, res, next) => {
@@ -13,11 +14,11 @@ app.use((req, res, next) => {
 
   if (allowedOrigins.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "86400");
     res.setHeader("Vary", "Origin");
   }
-
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
   if (req.method === "OPTIONS") {
     return res.sendStatus(204);
@@ -25,8 +26,6 @@ app.use((req, res, next) => {
 
   next();
 });
-
-app.use(express.json());
 
 
 // Discord bot
