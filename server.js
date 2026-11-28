@@ -145,18 +145,7 @@ const token = process.env.DISCORD_BOT_TOKEN?.trim();
 console.log("Token uzunluğu:", token?.length ?? 0);
 console.log("Token boş mu:", !token);
 
-try {
-  const response = await fetch("https://discord.com/api/v10/gateway");
-  const body = await response.text();
 
-  console.log("HTTP DURUMU:", response.status);
-  console.log("CONTENT TYPE:", response.headers.get("content-type"));
-  console.log("YANIT ADRESİ:", response.url);
-  console.log("YANITIN BAŞI:", body.slice(0, 250));
-
-} catch (error) {
-  console.error("BAĞLANTI HATASI:", error.message);
-}
 
 bot.login(token)
   .then(() => {
