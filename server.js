@@ -139,3 +139,7 @@ bot.login(process.env.DISCORD_BOT_TOKEN)
 setTimeout(() => {
   console.log("4 - 20 saniye geçti, botReady:", botReady);
 }, 20000);
+console.log(
+  "Token mevcut mu:",
+  Boolean(process.env.DISCORD_BOT_TOKEN)
+);
