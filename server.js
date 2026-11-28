@@ -128,18 +128,15 @@ bot.on("shardReconnecting", () => {
 
 console.log("1 - Bot giriş işlemi başlıyor");
 
-bot.login(process.env.DISCORD_BOT_TOKEN)
+const token = process.env.DISCORD_BOT_TOKEN?.trim();
+
+console.log("Token uzunluğu:", token?.length ?? 0);
+console.log("Token boş mu:", !token);
+
+bot.login(token)
   .then(() => {
-    console.log("2 - Discord giriş başarılı");
+    console.log("Discord bağlantısı başarılı!");
   })
   .catch((error) => {
-    console.error("3 - Discord giriş hatası:", error);
+    console.error("Discord bağlantı hatası:", error.message);
   });
-
-setTimeout(() => {
-  console.log("4 - 20 saniye geçti, botReady:", botReady);
-}, 20000);
-console.log(
-  "Token mevcut mu:",
-  Boolean(process.env.DISCORD_BOT_TOKEN)
-);
