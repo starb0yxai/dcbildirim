@@ -1,11 +1,13 @@
+
 {
-  "name": "demo-notification",
+  "name": "aleyna-bot",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "discord.js": "^14.22.1"
   }
 }
