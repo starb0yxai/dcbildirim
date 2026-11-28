@@ -145,6 +145,16 @@ const token = process.env.DISCORD_BOT_TOKEN?.trim();
 console.log("Token uzunluğu:", token?.length ?? 0);
 console.log("Token boş mu:", !token);
 
+try {
+  const response = await fetch("https://discord.com/api/v10/gateway");
+  const data = await response.json();
+
+  console.log("DISCORD API TEST:", response.status);
+  console.log("GATEWAY URL ALINDI:", Boolean(data.url));
+} catch (error) {
+  console.error("DISCORD API ERİŞİM HATASI:", error.message);
+}
+
 bot.login(token)
   .then(() => {
     console.log("Discord bağlantısı başarılı!");
