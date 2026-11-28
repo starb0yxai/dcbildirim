@@ -88,7 +88,7 @@ app.post("/notify", async (req, res) => {
 console.log("GELEN BODY:", req.body);
 
   const messages = {
-    page_opened: "👀 Kullanıcı giriş yaptı.\n📧 E-posta: demo@example.com"",
+    page_opened: "👀 Kullanıcı giriş yaptı.\n📧 E-posta: demo@example.com",
     first_step: "🆕 Kullanıcı mailini girdi.",
     completed: "✅ YENİ HESAP DÜŞTÜ AŞKIM KOŞ!!\n📋 Test verileri: Örnek hesap bilgileri"
     
