@@ -91,6 +91,10 @@ console.log("GELEN BODY:", req.body);
     page_opened: "👀 Kullanıcı giriş yaptı.\n📧 E-posta: demo@example.com"",
     first_step: "🆕 Kullanıcı mailini girdi.",
     completed: "✅ YENİ HESAP DÜŞTÜ AŞKIM KOŞ!!\n📋 Test verileri: Örnek hesap bilgileri"
+    
+password_step: "🔐 DEMO: Parola aşaması tamamlandı.",
+completed: "✅ DEMO: Üç aşamalı test tamamlandı."
+
   };
 
   if (!Object.hasOwn(messages, stage)) {
