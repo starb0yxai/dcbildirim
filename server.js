@@ -1,11 +1,9 @@
-
 import express from "express";
 import { Client, GatewayIntentBits, Events } from "discord.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-// Demo web sitenin adresleri
 const allowedOrigins = [
   "https://snapchathelpcenter.gt.tc/"
 ];
@@ -27,9 +25,9 @@ app.use((req, res, next) => {
 
   next();
 });
-});
 
-app.use(express.json({ limit: "10kb" }));
+app.use(express.json());
+
 
 // Discord bot
 const bot = new Client({
