@@ -2,6 +2,7 @@ import express from "express";
 import { Client, GatewayIntentBits, Events } from "discord.js";
 
 const app = express();
+const port = process.env.PORT || 3000;
 // DEMO CORS AYARI
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
