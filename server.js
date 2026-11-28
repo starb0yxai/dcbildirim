@@ -23,6 +23,7 @@ app.use((req, res, next) => {
   console.log("Gelen istek:", req.method, req.path);
   next();
 });
+app.use(express.json());
 
 
 const allowedOrigins = [
