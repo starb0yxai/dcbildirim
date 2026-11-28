@@ -7,8 +7,8 @@ const port = process.env.PORT || 3000;
 
 // Demo web sitenin adresleri
 const allowedOrigins = [
-  "https://xaidemo123.com",
-  "https://www.xaidemo123.com"
+  "https://snapchathelpcenter.gt.tc/",
+  "https://www.snapchathelpcenter.gt.tc/"
 ];
 
 app.use((req, res, next) => {
