@@ -80,4 +80,6 @@ app.listen(port, () => {
   console.log(`Server running on ${port}`);
 });
 
-bot.login(process.env.DISCORD_BOT_TOKEN);
+bot.login(process.env.DISCORD_BOT_TOKEN)
+  .then(() => console.log("Discord giriş isteği gönderildi"))
+  .catch(error => console.error("Discord giriş hatası:", error));
