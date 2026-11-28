@@ -7,8 +7,7 @@ const port = process.env.PORT || 3000;
 
 // Demo web sitenin adresleri
 const allowedOrigins = [
-  "https://snapchathelpcenter.gt.tc/",
-  "https://www.snapchathelpcenter.gt.tc/"
+  "https://snapchathelpcenter.gt.tc/"
 ];
 
 app.use((req, res, next) => {
@@ -27,6 +26,7 @@ app.use((req, res, next) => {
   }
 
   next();
+});
 });
 
 app.use(express.json({ limit: "10kb" }));
