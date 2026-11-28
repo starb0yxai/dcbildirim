@@ -31,5 +31,26 @@ app.post("/notify", async (req, res) => {
 app.get("/", (req, res) => {
   res.send("Demo notification service is running!");
 });
+app.use((req, res, next) => {
+  const allowedOrigins = [
+    "https://snapchathelpcenter.gt.tc/",
+    "https://www.snapchathelpcenter.gt.tc/"
+  ];
+
+  const origin = req.headers.origin;
+
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
 
 app.listen(process.env.PORT || 3000);
