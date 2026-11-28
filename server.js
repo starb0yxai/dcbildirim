@@ -42,6 +42,21 @@ bot.once(Events.ClientReady, (client) => {
   botReady = true;
   console.log(`${client.user.tag} çevrimiçi!`);
 });
+bot.on("shardReady", (id) => {
+  console.log("SHARD HAZIR:", id);
+});
+
+bot.on("shardError", (error) => {
+  console.error("SHARD HATASI:", error);
+});
+
+bot.on("shardDisconnect", (event, id) => {
+  console.log("SHARD KOPTU:", id, event.code);
+});
+
+bot.on("shardReconnecting", (id) => {
+  console.log("SHARD YENİDEN BAĞLANIYOR:", id);
+});
 
 // Ana sayfa kontrolü
 app.get("/", (_req, res) => {
