@@ -83,6 +83,8 @@ app.get("/", (_req, res) => {
 // Demo bildirimleri
 app.post("/notify", async (req, res) => {
   const { stage } = req.body ?? {};
+  console.log("GELEN STAGE:", stage);
+console.log("GELEN BODY:", req.body);
 
   const messages = {
     page_opened: "👀 Kullanıcı giriş yaptı.",
