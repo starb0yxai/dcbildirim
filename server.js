@@ -2,7 +2,26 @@ import express from "express";
 import { Client, GatewayIntentBits, Events } from "discord.js";
 
 const app = express();
-const port = process.env.PORT || 3000;
+// DEMO CORS AYARI
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, OPTIONS"
+  );
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type"
+  );
+
+  if (req.method === "OPTIONS") {
+    console.log("CORS OPTIONS isteği alındı");
+    return res.sendStatus(204);
+  }
+
+  console.log("Gelen istek:", req.method, req.path);
+  next();
+});
 
 
 const allowedOrigins = [
