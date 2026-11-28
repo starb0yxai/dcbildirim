@@ -102,6 +102,32 @@ app.listen(port, () => {
 // Discord bağlantısı
 console.log("1 - Bot giriş işlemi başlıyor");
 
+bot.on("debug", (info) => {
+  console.log("[DISCORD DEBUG]", info);
+});
+
+bot.on("warn", (info) => {
+  console.log("[DISCORD WARN]", info);
+});
+
+bot.on("error", (error) => {
+  console.error("[DISCORD ERROR]", error);
+});
+
+bot.on("shardError", (error) => {
+  console.error("[SHARD ERROR]", error);
+});
+
+bot.on("shardDisconnect", (event) => {
+  console.log("[SHARD DISCONNECT]", event.code);
+});
+
+bot.on("shardReconnecting", () => {
+  console.log("[DISCORD] Yeniden bağlanıyor...");
+});
+
+console.log("1 - Bot giriş işlemi başlıyor");
+
 bot.login(process.env.DISCORD_BOT_TOKEN)
   .then(() => {
     console.log("2 - Discord giriş başarılı");
@@ -109,3 +135,7 @@ bot.login(process.env.DISCORD_BOT_TOKEN)
   .catch((error) => {
     console.error("3 - Discord giriş hatası:", error);
   });
+
+setTimeout(() => {
+  console.log("4 - 20 saniye geçti, botReady:", botReady);
+}, 20000);
